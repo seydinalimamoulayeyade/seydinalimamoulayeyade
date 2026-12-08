@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="92" viewBox="0 0 880 92" >
+<rect x="0.5" y="10.5" width="93.19999999999999" height="21" rx="4" fill="none" stroke="#1D9E75" stroke-dasharray="3 2"/><text x="7" y="25.5" font-family="'Monaspace Neon',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="0.6" font-weight="600" fill="#1D9E75">COMING SOON</text>
+<text x="0" y="64" font-family="'Mona Sans','Hubot Sans',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">Certification AWS Solutions Architect Associate (SAA-C03)</text>
+<text x="880" y="63" text-anchor="end" font-family="'Monaspace Neon',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="1" fill="#9198a1">AWS · CERTIFICATION</text>
+<path d="M0 90.5H880" stroke="#3d444d"/></svg>

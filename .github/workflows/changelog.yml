@@ -1,0 +1,45 @@
+name: Changelog
+
+on:
+  push:
+    branches: [main]
+    paths: [changelog.yml, scripts/**, package.json, .github/workflows/changelog.yml]
+  schedule:
+    - cron: "17 6 * * *" # chaque jour à 06:17 UTC (nouveaux articles Medium)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Générer README, CHANGELOG et images
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Commit si quelque chose a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md CHANGELOG.md assets/changelog .github/medium-cache.json
+          if git diff --staged --quiet; then
+            echo "Rien à mettre à jour."
+          else
+            git commit -m "docs(profile): régénère le changelog"
+            git push
+          fi

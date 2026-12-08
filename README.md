@@ -1,26 +1,38 @@
-<div align="center">
+<!-- Fichier généré par scripts/changelog.mjs : modifie changelog.yml, pas ce fichier. -->
+<a href="https://virtual-voyager-portfolio.vercel.app/"><img src="assets/changelog/hero.svg" alt="Changelog — Seydina Limamou Laye Yade, Junior DevOps Engineer · AWS Cloud" width="880"></a>
 
-## `seydina@github:~$` ./profile.sh
+<a href="https://virtual-voyager-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-portfolio-dark.svg"><img src="assets/changelog/link-portfolio-light.svg" alt="Portfolio" width="112"></picture></a>
+<a href="https://medium.com/@seydinalimamoulayeyade"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-medium-dark.svg"><img src="assets/changelog/link-medium-light.svg" alt="Medium" width="89"></picture></a>
+<a href="https://linkedin.com/in/limamou-laye"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-linkedin-dark.svg"><img src="assets/changelog/link-linkedin-light.svg" alt="LinkedIn" width="104"></picture></a>
+<a href="https://hub.docker.com/u/lims4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-docker-hub-dark.svg"><img src="assets/changelog/link-docker-hub-light.svg" alt="Docker Hub" width="119"></picture></a>
+<a href="mailto:seydinalimamoulayeyade@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-email-dark.svg"><img src="assets/changelog/link-email-light.svg" alt="Email" width="81"></picture></a>
+<a href="https://seydinalimamoulayeyade.github.io/seydinalimamoulayeyade"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-terminal-dark.svg"><img src="assets/changelog/link-terminal-light.svg" alt="&gt;_ Terminal" width="127"></picture></a>
 
-**Cloud & DevOps Engineer** · Dakar, Sénégal · Building in public
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-a-venir-dark.svg"><img src="assets/changelog/m-a-venir-light.svg" alt="À venir" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-up-certification-aws-solutions-architect-associate--dark.svg"><img src="assets/changelog/e-up-certification-aws-solutions-architect-associate--light.svg" alt="COMING SOON — Certification AWS Solutions Architect Associate (SAA-C03)" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-up-idp-on-eks-plateforme-developpeur-interne-en-bui-dark.svg"><img src="assets/changelog/e-up-idp-on-eks-plateforme-developpeur-interne-en-bui-light.svg" alt="COMING SOON — IDP on EKS : plateforme développeur interne, en build in public" width="880"></picture>
 
-Mon profil n'est pas une page — c'est un terminal.
-Tape `whoami`, `projects`, `stack`… et explore.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-decembre-2026-dark.svg"><img src="assets/changelog/m-decembre-2026-light.svg" alt="Décembre 2026" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-12-01-nouveau-role-devops-dans-une-startup-tech-a-daka-dark.svg"><img src="assets/changelog/e-2026-12-01-nouveau-role-devops-dans-une-startup-tech-a-daka-light.svg" alt="DÉC.1 ANNOUNCEMENT — Nouveau rôle : DevOps dans une startup tech à Dakar" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-novembre-2026-dark.svg"><img src="assets/changelog/m-novembre-2026-light.svg" alt="Novembre 2026" width="880"></picture>
+<a href="https://linkedin.com/in/limamou-laye"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-11-30-fin-de-mission-deputy-venue-it-manager-aux-joj-d-dark.svg"><img src="assets/changelog/e-2026-11-30-fin-de-mission-deputy-venue-it-manager-aux-joj-d-light.svg" alt="NOV.30 ANNOUNCEMENT — Fin de mission : Deputy Venue IT Manager aux JOJ Dakar 2026" width="880"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-octobre-2026-dark.svg"><img src="assets/changelog/m-octobre-2026-light.svg" alt="Octobre 2026" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-10-12-certifie-dakar-2026-itsm-niveau-3-score-90-dark.svg"><img src="assets/changelog/e-2026-10-12-certifie-dakar-2026-itsm-niveau-3-score-90-light.svg" alt="OCT.12 IMPROVEMENT — Certifié Dakar 2026 ITSM, niveau 3 (score : 90 %)" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-aout-2026-dark.svg"><img src="assets/changelog/m-aout-2026-light.svg" alt="Août 2026" width="880"></picture>
+<a href="https://github.com/seydinalimamoulayeyade/viaops"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-08-21-viaops-plateforme-open-source-pour-apprendre-le--dark.svg"><img src="assets/changelog/e-2026-08-21-viaops-plateforme-open-source-pour-apprendre-le--light.svg" alt="AOÛT.21 RELEASE — ViaOps : plateforme open source pour apprendre le DevOps" width="880"></picture></a>
+<a href="https://virtual-voyager-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-08-21-virtual-voyager-mon-portfolio-narratif-cloud-dev-dark.svg"><img src="assets/changelog/e-2026-08-21-virtual-voyager-mon-portfolio-narratif-cloud-dev-light.svg" alt="AOÛT.21 RELEASE — Virtual Voyager : mon portfolio narratif Cloud &amp; DevOps" width="880"></picture></a>
+<a href="https://github.com/seydinalimamoulayeyade/devops-portfolio-mern"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-08-10-devops-portfolio-mern-du-commit-a-grafana-toute--dark.svg"><img src="assets/changelog/e-2026-08-10-devops-portfolio-mern-du-commit-a-grafana-toute--light.svg" alt="AOÛT.10 RELEASE — devops-portfolio-mern : du commit à Grafana, toute la chaîne" width="880"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-juillet-2026-dark.svg"><img src="assets/changelog/m-juillet-2026-light.svg" alt="Juillet 2026" width="880"></picture>
+<a href="https://github.com/seydinalimamoulayeyade/saas-resto"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-07-23-saas-resto-gestion-multi-tenant-pour-restaurants-dark.svg"><img src="assets/changelog/e-2026-07-23-saas-resto-gestion-multi-tenant-pour-restaurants-light.svg" alt="JUIL.23 RELEASE — SaaS Resto : gestion multi-tenant pour restaurants" width="880"></picture></a>
+<a href="https://seydinalimamoulayeyade.medium.com/le-bug-qui-ma-plus-appris-que-le-sch%C3%A9ma-d-architecture-9266bb35f114"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-07-06-le-bug-qui-m-a-plus-appris-que-le-schema-d-archi-dark.svg"><img src="assets/changelog/e-2026-07-06-le-bug-qui-m-a-plus-appris-que-le-schema-d-archi-light.svg" alt="JUIL.6 ARTICLE — Le bug qui m’a plus appris que le schéma d’architecture" width="880"></picture></a>
+<a href="https://github.com/seydinalimamoulayeyade/justifai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-07-05-justifai-depot-de-justificatifs-100-serverless-s-dark.svg"><img src="assets/changelog/e-2026-07-05-justifai-depot-de-justificatifs-100-serverless-s-light.svg" alt="JUIL.5 RELEASE — JustifAI : dépôt de justificatifs 100 % serverless sur AWS" width="880"></picture></a>
+<a href="https://www.credly.com/badges/853fa747-5a70-4e3b-8652-3bd5a52fc3b7"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-07-00-aws-certified-cloud-practitioner-clf-c02-dark.svg"><img src="assets/changelog/e-2026-07-00-aws-certified-cloud-practitioner-clf-c02-light.svg" alt="JUIL. IMPROVEMENT — AWS Certified Cloud Practitioner (CLF-C02)" width="880"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-07-00-diplome-du-programme-aws-re-start-sonatel-academ-dark.svg"><img src="assets/changelog/e-2026-07-00-diplome-du-programme-aws-re-start-sonatel-academ-light.svg" alt="JUIL. ANNOUNCEMENT — Diplômé du programme AWS re/Start (Sonatel Academy)" width="880"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-juin-2026-dark.svg"><img src="assets/changelog/m-juin-2026-light.svg" alt="Juin 2026" width="880"></picture>
+<a href="https://github.com/seydinalimamoulayeyade/secure-file-vault"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-06-27-secure-file-vault-coffre-fort-de-fichiers-chiffr-dark.svg"><img src="assets/changelog/e-2026-06-27-secure-file-vault-coffre-fort-de-fichiers-chiffr-light.svg" alt="JUIN.27 RELEASE — Secure File Vault : coffre-fort de fichiers chiffré AES-256" width="880"></picture></a>
 
-`# focus` — Préparation certification **AWS SAA-C03** · pipelines DevSecOps
+<p align="right"><a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/link-full-changelog-dark.svg"><img src="assets/changelog/link-full-changelog-light.svg" alt="Voir tout le changelog" width="210"></picture></a></p>
 
-<br/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-activite-dark.svg"><img src="assets/changelog/m-activite-light.svg" alt="Activité" width="880"></picture>
 
-[![Lancer le terminal](https://img.shields.io/badge/%3E___lancer_le_terminal_interactif-1D9E75?style=for-the-badge&logoColor=white)](https://seydinalimamoulayeyade.github.io/seydinalimamoulayeyade)
-
-<br/>
-
-<p align="center">
-  <a href="https://github.com/seydinalimamoulayeyade">
-    <img src="https://github-stats-extended.vercel.app/api?username=seydinalimamoulayeyade&hide_title=true&show_icons=true&include_all_commits=true&theme=vue-dark" alt="Stats GitHub" />
-  </a>
-</p>
-
-<sub>[LinkedIn](https://linkedin.com/in/limamou-laye) · [Docker Hub](https://hub.docker.com/u/lims4) · [Email](mailto:seydinalimamoulayeyade@gmail.com)</sub>
-
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/seydinalimamoulayeyade/seydinalimamoulayeyade/output/github-contribution-grid-snake-dark.svg"><img alt="Snake des contributions" src="https://raw.githubusercontent.com/seydinalimamoulayeyade/seydinalimamoulayeyade/output/github-contribution-grid-snake.svg"></picture>

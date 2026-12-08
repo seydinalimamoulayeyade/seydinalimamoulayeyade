@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="92" viewBox="0 0 880 92" ><text x="0" y="26" font-family="'Monaspace Neon',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="0.6" font-weight="600" fill="#9198a1">JUIL.5</text>
+<rect x="58.8" y="10" width="64.39999999999999" height="22" rx="4" fill="#262c36"/><text x="65.8" y="25.5" font-family="'Monaspace Neon',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="0.6" font-weight="600" fill="#b7bdc8">RELEASE</text>
+<text x="0" y="64" font-family="'Mona Sans','Hubot Sans',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#f0f6fc">JustifAI : dépôt de justificatifs 100 % serverless sur AWS</text>
+<text x="880" y="63" text-anchor="end" font-family="'Monaspace Neon',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="1" fill="#9198a1">AWS LAMBDA · TERRAFORM   … +2</text>
+<path d="M0 90.5H880" stroke="#3d444d"/></svg>
