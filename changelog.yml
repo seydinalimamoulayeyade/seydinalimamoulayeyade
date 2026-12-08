@@ -4,13 +4,27 @@
 # Dates : AAAA-MM-JJ, ou AAAA-MM si le jour n'est pas connu.
 
 profile:
-  title: Changelog
-  prompt: "seydina@github"
+  title: "Limamou Laye"
+  prompt: "seydina@github:~$ whoami"
   name: Seydina Limamou Laye Yade
+  bio: "Cloud & DevOps Engineer"
   headline: "Junior DevOps Engineer · AWS Cloud"
   location: "Dakar, Sénégal"
-  description: "Journal de bord public : projets livrés, certifications et articles."
+  badge: "AWS Certified Cloud Practitioner"
+  description: "j'automatise l'infra, je fiabilise les déploiements et je construis en public."
   stack: [AWS, Terraform, Kubernetes, ArgoCD, GitHub Actions, Jenkins, Prometheus, Grafana]
+
+# Mon parcours, affiché comme un pipeline GitHub Actions.
+# status : success (✓) · running (en cours, animé) · queued (à venir)
+pipeline:
+  file: career.yml
+  jobs:
+    - { id: build, label: "Licence GL · ESP", when: "2021 – 2024", status: success }
+    - { id: train, label: "AWS re/Start", when: "FÉVR–JUIL 2026", status: success }
+    - { id: certify, label: "AWS CCP · ITSM", when: "2026", status: success }
+    - { id: deploy, label: "JOJ Dakar 2026", when: "SEPT–NOV 2026", status: success }
+    - { id: run, label: "DevOps · startup", when: "EN COURS", status: running }
+    - { id: next, label: "SAA-C03 → CKA", when: "2027", status: queued }
 
 links:
   - { label: Portfolio, url: "https://virtual-voyager-portfolio.vercel.app/" }
@@ -24,7 +38,9 @@ medium:
   feed: "https://medium.com/feed/@seydinalimamoulayeyade"
 
 readme:
-  max_entries: 12 # le reste va dans CHANGELOG.md
+  show_timeline: false # true = affiche la timeline dans le README (sinon seulement dans CHANGELOG.md)
+  max_entries: 12
+  stats_card: "https://github-stats-extended.vercel.app/api?username=seydinalimamoulayeyade&hide_title=true&show_icons=true&include_all_commits=true&bg_color=010409&title_color=1D9E75&icon_color=1D9E75&text_color=f0f6fc&ring_color=1D9E75&hide_border=true&border_radius=12&card_width=500"
 
 upcoming:
   - title: "Certification AWS Solutions Architect Associate (SAA-C03)"

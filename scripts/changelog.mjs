@@ -52,36 +52,61 @@ const icon = (name, color, x, y) => `<g transform="translate(${x} ${y})">${ICONS
 function hero() {
   const p = cfg.profile;
   const t = THEMES.dark;
+  const H = 360;
+  const AMBER = "#d29922", GREEN = "#3fb950";
   const grid = `<pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06"/></pattern>`;
   const glow = `<radialGradient id="r" cx="0.12" cy="0" r="0.75"><stop offset="0" stop-color="${ACCENT}" stop-opacity="0.22"/><stop offset="1" stop-color="${ACCENT}" stop-opacity="0"/></radialGradient>`;
   const fade = `<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010409" stop-opacity="0"/><stop offset="1" stop-color="#010409" stop-opacity="0.9"/></linearGradient>`;
-  let chips = "", x = 40;
-  const chip = (key, label, sel) => {
-    const w = monoW(label, 11.5, 1) + (key ? 30 : 0) + 28;
-    const c = key === "globe" ? t.fg : TYPES[key]?.color;
-    let s = sel ? `<rect x="${x}" y="196" width="${w}" height="34" rx="17" fill="#21262d"/>` : "";
-    s += icon(key, c, x + 14, 205);
-    s += `<text x="${x + 38}" y="217" font-family="${MONO}" font-size="11.5" letter-spacing="1" font-weight="${sel ? 700 : 500}" fill="${sel ? t.fg : t.muted}">${esc(label)}</text>`;
-    x += w + 12;
-    return s;
+  // Titre « tapé » puis curseur clignotant
+  const type = `<clipPath id="tp"><rect x="0" y="60" height="90" width="0"><animate attributeName="width" from="0" to="${W}" begin="0.3s" dur="1.6s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1" keyTimes="0;1"/></rect></clipPath>`;
+
+  // ---- Pipeline de carrière façon GitHub Actions ----
+  const jobs = cfg.pipeline?.jobs || [];
+  const n = jobs.length, gap = 18, x0 = 40, bw = (W - 80 - gap * (n - 1)) / n, by = 232, bh = 66;
+  const done = jobs.filter((j) => j.status === "success").length;
+  const running = jobs.filter((j) => j.status === "running").length;
+  const queued = n - done - running;
+  const statusIcon = (s, cx, cy) => {
+    if (s === "success")
+      return `<circle cx="${cx}" cy="${cy}" r="7" fill="${GREEN}"/><path d="M${cx - 3.2} ${cy}l2.2 2.2 4-4.4" fill="none" stroke="#010409" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (s === "running")
+      return `<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="${AMBER}" stroke-opacity="0.3" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="${AMBER}" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 26"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="1s" repeatCount="indefinite"/></circle>`;
+    return `<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="${t.muted}" stroke-width="1.6" stroke-dasharray="2.4 2.4"/>`;
   };
-  chips += chip("globe", "ALL", true);
-  chips += chip("release", "NEW RELEASES");
-  chips += chip("improvement", "IMPROVEMENTS");
-  chips += chip("announcement", "ANNOUNCEMENTS");
-  chips += chip("article", "ARTICLES");
-  const right = `${p.location}  |  ${p.headline}`.toUpperCase();
-  const body = `<defs>${grid}${glow}${fade}<clipPath id="c"><rect width="${W}" height="300" rx="12"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="${W}" height="300" fill="#010409"/><rect width="${W}" height="300" fill="url(#g)"/><rect width="${W}" height="300" fill="url(#r)"/><rect y="150" width="${W}" height="150" fill="url(#f)"/></g>
-<rect x="0.5" y="0.5" width="${W - 1}" height="299" rx="11.5" fill="none" stroke="#30363d"/>
-<text x="40" y="46" font-family="${MONO}" font-size="11" letter-spacing="1.6" font-weight="700" fill="${t.fg}">← ${esc(p.prompt.toUpperCase())}:~$</text>
-<text x="40" y="124" font-family="${SANS}" font-size="60" font-weight="700" letter-spacing="-1.5" fill="${t.fg}">${esc(p.title)}<tspan dx="6" font-family="${MONO}" fill="${ACCENT}" font-weight="400">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>
-<text x="${W - 40}" y="120" text-anchor="end" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}">${esc(right)}</text>
-<text x="40" y="156" font-family="${SANS}" font-size="15" fill="${t.muted}"><tspan fill="${t.fg}" font-weight="600">${esc(p.name)}</tspan> — ${esc(p.description)}</text>
-<path d="M40 178.5H${W - 40}" stroke="#30363d"/>
-${chips}
-<text x="40" y="270" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}"><tspan fill="${ACCENT}" font-weight="700">STACK</tspan>  ${esc(p.stack.join(" · ").toUpperCase())}</text>`;
-  return svg(W, 300, body);
+  let pipe = "";
+  jobs.forEach((j, i) => {
+    const x = x0 + i * (bw + gap);
+    const border = j.status === "running" ? AMBER : "#30363d";
+    // connecteur vers le job suivant
+    if (i < n - 1) {
+      const cx1 = x + bw, cx2 = x + bw + gap, cy = by + bh / 2;
+      const next = jobs[i + 1].status;
+      const live = next === "running";
+      pipe += `<path d="M${cx1} ${cy}H${cx2}" stroke="${live ? AMBER : next === "queued" ? "#30363d" : "#3d444d"}" stroke-width="1.5" ${live ? `stroke-dasharray="3 3"><animate attributeName="stroke-dashoffset" from="12" to="0" dur="0.8s" repeatCount="indefinite"/></path>` : "/>"}`;
+      pipe += `<circle cx="${cx1}" cy="${cy}" r="2.5" fill="${border}"/>`;
+    }
+    pipe += `<rect x="${x + 0.5}" y="${by + 0.5}" width="${bw - 1}" height="${bh - 1}" rx="7" fill="#0d1117" stroke="${border}"${j.status === "queued" ? ' stroke-dasharray="4 3"' : ""}/>`;
+    pipe += statusIcon(j.status, x + 17, by + 19);
+    pipe += `<text x="${x + 31}" y="${by + 23}" font-family="${MONO}" font-size="11.5" font-weight="700" fill="${j.status === "queued" ? t.muted : t.fg}">${esc(j.id)}</text>`;
+    pipe += `<text x="${x + 12}" y="${by + 43}" font-family="${SANS}" font-size="11.5" fill="${j.status === "queued" ? t.muted : "#c9d1d9"}">${esc(j.label)}</text>`;
+    pipe += `<text x="${x + 12}" y="${by + 57}" font-family="${MONO}" font-size="9" letter-spacing="0.6" fill="${j.status === "running" ? AMBER : t.muted}">${esc(j.when)}</text>`;
+  });
+  const pipeHead = `<text x="40" y="214" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}"><tspan fill="${t.fg}" font-weight="700">▸ ${esc(cfg.pipeline?.file || "career.yml")}</tspan>   ON: PUSH · BRANCH: MAIN</text>
+<text x="${W - 40}" y="214" text-anchor="end" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}"><tspan fill="${GREEN}">✓ ${done} SUCCESS</tspan>  ·  <tspan fill="${AMBER}">● ${running} RUNNING</tspan>  ·  ${queued} QUEUED</text>`;
+
+  const right = `${p.location}  |  ${p.badge || p.headline}`.toUpperCase();
+  const body = `<defs>${grid}${glow}${fade}${type}<clipPath id="c"><rect width="${W}" height="${H}" rx="12"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#010409"/><rect width="${W}" height="${H}" fill="url(#g)"/><rect width="${W}" height="${H}" fill="url(#r)"/><rect y="${H / 2}" width="${W}" height="${H / 2}" fill="url(#f)"/></g>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="11.5" fill="none" stroke="#30363d"/>
+<text x="40" y="46" font-family="${MONO}" font-size="11" letter-spacing="1.6" font-weight="700" fill="${t.fg}"><tspan fill="${ACCENT}">●</tspan> ${esc(p.prompt.toUpperCase())}</text>
+<g clip-path="url(#tp)"><text x="40" y="124" font-family="${SANS}" font-size="60" font-weight="700" letter-spacing="-1.5" fill="${t.fg}">${esc(p.title)}<tspan dx="6" font-family="${MONO}" fill="${ACCENT}" font-weight="400">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text></g>
+<text x="${W - 40}" y="46" text-anchor="end" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}">${esc(right)}</text>
+<text x="40" y="158" font-family="${SANS}" font-size="15" fill="${t.muted}"><tspan fill="${t.fg}" font-weight="600">${esc(p.bio)}</tspan> — ${esc(p.description)}</text>
+<path d="M40 182.5H${W - 40}" stroke="#30363d"/>
+${pipeHead}
+${pipe}
+<text x="40" y="${H - 26}" font-family="${MONO}" font-size="10.5" letter-spacing="1" fill="${t.muted}"><tspan fill="${ACCENT}" font-weight="700">STACK</tspan>  ${esc(p.stack.join(" · ").toUpperCase())}</text>`;
+  return svg(W, H, body);
 }
 
 function linkChip(label, t) {
@@ -217,21 +242,24 @@ const snakeHeading = picture(themed("m-activite", (t) => monthHeading("Activité
 const snake = `<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${REPO}/output/github-contribution-grid-snake-dark.svg"><img alt="Snake des contributions" src="https://raw.githubusercontent.com/${REPO}/output/github-contribution-grid-snake.svg"></picture>`;
 
 const header = `<!-- Fichier généré par scripts/changelog.mjs : modifie changelog.yml, pas ce fichier. -->`;
+const showTimeline = cfg.readme?.show_timeline ?? true;
+const stats = cfg.readme?.stats_card
+  ? `<p align="center"><a href="https://github.com/seydinalimamoulayeyade?tab=repositories"><img src="${esc(cfg.readme.stats_card)}" alt="Statistiques GitHub" width="500"></a></p>\n\n`
+  : "";
+const timeline = showTimeline
+  ? `${upcomingHtml}\n\n${renderTimeline(entries.slice(0, max))}\n\n${entries.length > max ? `<p align="right">${moreChip}</p>\n\n` : ""}`
+  : "";
 const readme = `${header}
-<a href="https://virtual-voyager-portfolio.vercel.app/"><img src="${heroPath}" alt="${esc(cfg.profile.title)} — ${esc(cfg.profile.name)}, ${esc(cfg.profile.headline)}" width="${W}"></a>
+<a href="https://virtual-voyager-portfolio.vercel.app/"><img src="${heroPath}" alt="${esc(cfg.profile.name)} — ${esc(cfg.profile.bio)}, ${esc(cfg.profile.location)}" width="${W}"></a>
 
 ${chipsHtml}
 
-${upcomingHtml}
+${timeline}${snakeHeading}
 
-${renderTimeline(entries.slice(0, max))}
-
-${entries.length > max ? `<p align="right">${moreChip}</p>\n\n` : ""}${snakeHeading}
-
-${snake}
+${stats}${snake}
 `;
 const changelog = `${header}
-<a href="README.md"><img src="${heroPath}" alt="${esc(cfg.profile.title)}" width="${W}"></a>
+<a href="README.md"><img src="${heroPath}" alt="${esc(cfg.profile.name)}" width="${W}"></a>
 
 ${renderTimeline(entries)}
 `;

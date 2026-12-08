@@ -1,5 +1,5 @@
 <!-- Fichier généré par scripts/changelog.mjs : modifie changelog.yml, pas ce fichier. -->
-<a href="README.md"><img src="assets/changelog/hero.svg" alt="Changelog" width="880"></a>
+<a href="README.md"><img src="assets/changelog/hero.svg" alt="Seydina Limamou Laye Yade" width="880"></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/m-decembre-2026-dark.svg"><img src="assets/changelog/m-decembre-2026-light.svg" alt="Décembre 2026" width="880"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/changelog/e-2026-12-01-nouveau-role-devops-dans-une-startup-tech-a-daka-dark.svg"><img src="assets/changelog/e-2026-12-01-nouveau-role-devops-dans-une-startup-tech-a-daka-light.svg" alt="DÉC.1 ANNOUNCEMENT — Nouveau rôle : DevOps dans une startup tech à Dakar" width="880"></picture>
